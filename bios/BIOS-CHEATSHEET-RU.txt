@@ -1,0 +1,47 @@
+======================================================================
+ ШПАРГАЛКА НАСТРОЕК BIOS: GIGABYTE Z790 GAMING X AX (rev. 2.0) + FJb
+ Процессор: Intel Core i9-14900KF | ОЗУ: 64 ГБ (2x32) DDR5-6000 CL30
+======================================================================
+
+Вход в BIOS: клавиша [Del] при старте -> клавиша [F2] (Advanced Mode)
+
+1. Вкладка [Tweaker]:
+   - Intel Default Settings              = Performance
+   - Extreme Memory Profile (X.M.P.)     = XMP 1 (DDR5-6000 1.35V)
+   - Low Latency Support                 = Disabled
+   - XMP/EXPO High Bandwidth             = Disabled
+   - Performance CPU Clock Ratio         = 55
+
+2. Подменю [Tweaker -> Advanced CPU Settings]:
+   - Active Turbo Ratios                 = Manual
+       * Turbo Ratio (1-Core .. 8-Core)  = 55 (все 8 пунктов по 55)
+   - Thermal Velocity Boost:
+       * Enhanced Thermal Velocity Boost = Disabled
+       * TVB Ratio Clipping              = Enabled
+       * TVB Voltage Optimizations       = Enabled
+   - Turbo Power Limits:
+       * Package Power Limit1 (Watts)    = 253
+       * Package Power Limit2 (Watts)    = 253
+       * Core Current Limit (Amps)       = 307
+
+3. Вкладки [Settings] и [Boot]:
+   - Settings -> IO Ports -> Above 4G Decoding           = Enabled
+   - Settings -> IO Ports -> Re-Size BAR Support         = Enabled (Auto)
+   - Settings -> IO Ports -> Gigabyte Utilities Downloader Configuration
+       * Gigabyte Utilities Downloader                   = Disabled
+   - Boot -> Fast Boot                                   = Disabled
+
+4. Сохранение бэкапа на FAT32-флешку [Save & Exit -> Save Profiles]:
+   - Сначала сохрани во внутренний слот платы: Profile 1 -> STABLE_14900KF_55X
+   - Затем выбери: Select File in HDD/FDD/USB -> FAT32 USB-флешка
+     -> папка BIOS_PROFILES -> имя файла: Z790_FJb_14900KF_55X
+   - Нажми [F10] (Save & Exit Setup) -> Yes.
+
+5. Восстановление за 10 секунд, если выскочило Boot Failure Detected:
+   - Нажми [Enter BIOS] (НЕ Load optimized defaults!)
+   - Save & Exit -> Load Profiles -> Profile 1 (или Select File in HDD/FDD/USB
+     -> BIOS_PROFILES -> Z790_FJb_14900KF_55X) -> [F10] -> Yes.
+   - ВАЖНО: бинарный профиль грузи только на ту же версию BIOS (FJb).
+     При прошивке новой версии BIOS выставь пункты 1-3 заново по этому файлу
+     и сохрани новый профиль.
+======================================================================
