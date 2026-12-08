@@ -1,0 +1,56 @@
+{
+  "motherboard": "GIGABYTE Z790 GAMING X AX (rev. 2.0)",
+  "biosVersion": "FJb",
+  "microcode": "0x137 (M32B0671_00000137)",
+  "cpu": "Intel Core i9-14900KF",
+  "memory": "64 GB (2x32 GB Dual-Rank) DDR5-6000 CL30 1.35V (AX5U6000C3032G-DTLAB)",
+  "settings": {
+    "Tweaker": {
+      "Intel Default Settings": "Performance",
+      "Extreme Memory Profile (X.M.P.)": "XMP 1",
+      "Low Latency Support": "Disabled",
+      "XMP/EXPO High Bandwidth": "Disabled",
+      "Performance CPU Clock Ratio": 55,
+      "Advanced CPU Settings": {
+        "Active Turbo Ratios": "Manual",
+        "Turbo Ratio (1-Core Active .. 8-Core Active)": 55,
+        "Thermal Velocity Boost": {
+          "Enhanced Thermal Velocity Boost": "Disabled",
+          "Thermal Velocity Boost Ratio Clipping": "Enabled",
+          "Thermal Velocity Boost Voltage Optimizations": "Enabled"
+        },
+        "Turbo Power Limits": {
+          "Package Power Limit1 - TDP (Watts)": 253,
+          "Package Power Limit2 (Watts)": 253,
+          "Core Current Limit (Amps)": 307
+        }
+      }
+    },
+    "Settings -> IO Ports": {
+      "Above 4G Decoding": "Enabled",
+      "Re-Size BAR Support": "Enabled",
+      "Gigabyte Utilities Downloader": "Disabled"
+    },
+    "Boot": {
+      "Fast Boot": "Disabled"
+    },
+    "Save & Exit -> Save Profiles": {
+      "InternalSlot": "Profile 1 -> STABLE_14900KF_55X",
+      "UsbBackup": "Select File in HDD/FDD/USB -> FAT32 USB -> BIOS_PROFILES/Z790_FJb_14900KF_55X"
+    }
+  },
+  "windowsKernelProtection": {
+    "PROCFREQMAX1_PCores_MHz": 5500,
+    "PROCFREQMAX_ECores_MHz": 4400,
+    "PCIe_ASPM_AC": 0,
+    "DisabledConflictingServices": [
+      "XTU3SERVICE",
+      "EasyTuneEngineService",
+      "GBTECService"
+    ],
+    "BoundedPagefileMB": {
+      "InitialSizeMB": 32768,
+      "MaximumSizeMB": 65536
+    }
+  }
+}
