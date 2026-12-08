@@ -13,11 +13,16 @@ if (-not $admin) {
 
 $metaPath = Join-Path $BackupDirectory 'original-settings.json'
 $schemeGuid = Get-ActivePowerSchemeGuid
-& powercfg.exe /setacvalueindex $schemeGuid SUB_PROCESSOR $script:ProcFreqMaxPCoreGuid 0
-& powercfg.exe /setdcvalueindex $schemeGuid SUB_PROCESSOR $script:ProcFreqMaxPCoreGuid 0
-& powercfg.exe /setacvalueindex $schemeGuid SUB_PROCESSOR $script:ProcFreqMaxECoreGuid 0
-& powercfg.exe /setdcvalueindex $schemeGuid SUB_PROCESSOR $script:ProcFreqMaxECoreGuid 0
+foreach ($g in @(Get-AllPowerSchemeGuids)) {
+    & powercfg.exe /setacvalueindex $g SUB_PROCESSOR $script:ProcFreqMaxPCoreGuid 0
+    & powercfg.exe /setdcvalueindex $g SUB_PROCESSOR $script:ProcFreqMaxPCoreGuid 0
+    & powercfg.exe /setacvalueindex $g SUB_PROCESSOR $script:ProcFreqMaxECoreGuid 0
+    & powercfg.exe /setdcvalueindex $g SUB_PROCESSOR $script:ProcFreqMaxECoreGuid 0
+}
 & powercfg.exe /setactive $schemeGuid
+if (Get-ScheduledTask -TaskName 'GCC' -TaskPath '\' -ErrorAction SilentlyContinue) {
+    Enable-ScheduledTask -TaskName 'GCC' -TaskPath '\' -ErrorAction SilentlyContinue | Out-Null
+}
 
 $mmPath = 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management'
 if (Test-Path -LiteralPath $metaPath) {

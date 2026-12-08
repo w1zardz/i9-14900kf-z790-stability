@@ -29,6 +29,16 @@ $sampleRangeQh = @(
 )
 Assert ((ConvertFrom-PowerCfgQueryAcValue -Lines $sampleRangeQh) -eq 5500) 'Must pick penultimate AC hex value (5500), not Minimum Possible Setting (0)'
 
+# 2c. powercfg /list parser must return every scheme exactly once (any UI language)
+$listSample = @(
+    'Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced) *',
+    'GUID схемы питания: 8C5E7FDA-E8BF-4A96-9A85-A6E23A8C635C  (Высокая производительность)',
+    'Power Scheme GUID: a1841308-3541-4fab-bc81-f71556f20b4a  (Power saver)',
+    'Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced) *'
+)
+$parsedSchemes = @(ConvertFrom-PowerCfgList -Lines $listSample)
+Assert ($parsedSchemes.Count -eq 3 -and $parsedSchemes -contains '8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c') 'Must cap all power schemes (deduplicated, lowercase), not only the active one'
+
 # 3. Pagefile formatting & validation
 Assert ((Format-PagefileRegistryValue -DriveLetter 'c' -InitialSizeMB 32768 -MaximumSizeMB 65536) -eq 'C:\pagefile.sys 32768 65536') 'Pagefile value must format cleanly'
 $pfThrew = $false

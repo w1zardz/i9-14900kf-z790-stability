@@ -25,6 +25,9 @@
     ```
   - Игры и движки на DirectX 12 (`D3D12Core.dll`, компиляция/распаковка шейдеров UE5 и Unity) вылетают с `0xC0000005`, либо проскакивают BSOD `0xFC` (`ATTEMPTED_EXECUTE_OF_NOEXECUTE_MEMORY`) и `0x1E`.
 
+> [!IMPORTANT]
+> **Как отличить вылет из-за процессора от бага самой программы:** смотрите `Fault offset` в `Application Error 1000`. Аппаратная нестабильность CPU даёт **случайные** смещения в разных модулях. Если одно и то же приложение сотни раз падает **ровно на одном и том же смещении** (например, `D3D12Core.dll + 0x2646ab`) — даже после ограничения частоты — это детерминированный баг программы/сборки, а не деградация процессора.
+
 ### 2) Порочный круг `Intel XTU Watchdog` + `Gigabyte EasyTune` → сброс защиты после любого зависания
 Многие пытаются зажать множитель `14900KF` через **Intel Extreme Tuning Utility (XTU)** из-под Windows, но попадают в ловушку:
 1. Служба `XTU3SERVICE` при каждом старте Windows взводит аппаратный сторожевой таймер чипсета (`WDT: Arming Watchdog Timer`, `Watchdog OS Load Coverage = True`). Параллельно с ней в те же регистры платы лезет служба **`EasyTuneEngineService`** от Gigabyte (периодически падая с `System.AccessViolationException` в `IT8689ECMMIOeSPI`).

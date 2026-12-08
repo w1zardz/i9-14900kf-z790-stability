@@ -54,6 +54,12 @@ if (-not (Test-Path -LiteralPath $metaPath)) {
     } | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $metaPath -Encoding UTF8
 }
 
+# 0. Gigabyte Control Center (GCC.exe) logon task relaunches the EasyTune stack; disable its autostart (reversible via Restore-Defaults.ps1)
+$gccTask = Get-ScheduledTask -TaskName 'GCC' -TaskPath '\' -ErrorAction SilentlyContinue
+if ($gccTask -and -not $KeepOcServicesUnchanged -and $gccTask.State -ne 'Disabled') {
+    Disable-ScheduledTask -TaskName 'GCC' -TaskPath '\' | Out-Null
+}
+
 # 1. Cleanly stop XTU3SERVICE (disarms Intel PCH Hardware Watchdog) & disable conflicting Gigabyte EasyTune services
 foreach ($sName in $plan.ConflictingServices) {
     $s = Get-Service -Name $sName -ErrorAction SilentlyContinue
@@ -68,12 +74,15 @@ foreach ($sName in $plan.ConflictingServices) {
 # 2. Unhide processor max frequency controls & enforce P-core / E-core ceilings via Windows kernel PPM (intelppm.sys)
 & powercfg.exe -attributes SUB_PROCESSOR $script:ProcFreqMaxECoreGuid -ATTRIB_HIDE
 & powercfg.exe -attributes SUB_PROCESSOR $script:ProcFreqMaxPCoreGuid -ATTRIB_HIDE
-& powercfg.exe /setacvalueindex $schemeGuid SUB_PROCESSOR $script:ProcFreqMaxPCoreGuid $plan.PCoreMaxMHz
-& powercfg.exe /setdcvalueindex $schemeGuid SUB_PROCESSOR $script:ProcFreqMaxPCoreGuid $plan.PCoreMaxMHz
-& powercfg.exe /setacvalueindex $schemeGuid SUB_PROCESSOR $script:ProcFreqMaxECoreGuid $plan.ECoreMaxMHz
-& powercfg.exe /setdcvalueindex $schemeGuid SUB_PROCESSOR $script:ProcFreqMaxECoreGuid $plan.ECoreMaxMHz
-if ($plan.DisablePcieAspmOnAc) {
-    & powercfg.exe /setacvalueindex $schemeGuid SUB_PCIEXPRESS ASPM 0
+# Apply to EVERY power scheme, so switching to High performance / Power saver (by a game, app, or user) never lifts the cap.
+foreach ($g in @(Get-AllPowerSchemeGuids)) {
+    & powercfg.exe /setacvalueindex $g SUB_PROCESSOR $script:ProcFreqMaxPCoreGuid $plan.PCoreMaxMHz
+    & powercfg.exe /setdcvalueindex $g SUB_PROCESSOR $script:ProcFreqMaxPCoreGuid $plan.PCoreMaxMHz
+    & powercfg.exe /setacvalueindex $g SUB_PROCESSOR $script:ProcFreqMaxECoreGuid $plan.ECoreMaxMHz
+    & powercfg.exe /setdcvalueindex $g SUB_PROCESSOR $script:ProcFreqMaxECoreGuid $plan.ECoreMaxMHz
+    if ($plan.DisablePcieAspmOnAc) {
+        & powercfg.exe /setacvalueindex $g SUB_PCIEXPRESS ASPM 0
+    }
 }
 & powercfg.exe /setactive $schemeGuid
 
