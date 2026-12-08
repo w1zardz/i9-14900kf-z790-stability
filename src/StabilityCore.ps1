@@ -116,6 +116,23 @@ function Write-BiosUsbKit {
     }
 }
 
+function ConvertFrom-PowerCfgList {
+    param([string[]]$Lines)
+    $guids = @()
+    foreach ($line in @($Lines)) {
+        $m = [regex]::Match([string]$line, '([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})')
+        if ($m.Success) {
+            $g = $m.Groups[1].Value.ToLowerInvariant()
+            if ($guids -notcontains $g) { $guids += $g }
+        }
+    }
+    return @($guids)
+}
+
+function Get-AllPowerSchemeGuids {
+    return @(ConvertFrom-PowerCfgList -Lines @(& powercfg.exe /list))
+}
+
 function Get-ActivePowerSchemeGuid {
     $raw = (& powercfg.exe /getactivescheme) -join ' '
     if ($raw -match '([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})') {
